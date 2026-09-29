@@ -6,25 +6,34 @@ const b1 ={
   rating:4.3,
 };
 
-function Book(){
+const b2 ={
+  picUrl:"https://m.media-amazon.com/images/I/71CDMyWkq0L._SL1360_.jpg",
+  bname : "React Key Concepts ",
+  price: 253,
+  quantity: 2,
+  rating:4.9,
+};
+
+function Book(props){
+  console.log(props);
   return (
     <div>
-      <img src ={b1.picUrl}  alt = {b1.bname}/>
-      <h1>{b1.name}</h1>
-      <h2> Price: {b1.price}$</h2>
-      <h3>Quantity:{b1.quantity}</h3>
-      <h2> Rating : {b1.quantity}/5</h2>
+      <img src ={props.book.picUrl}  alt = {props.book.bname}/>
+      <h1>{props.book.name}</h1>
+      <h2> Price: {props.book.price}$</h2>
+      <h3>Quantity:{props.book.quantity}</h3>
+      <h2> Rating : {props.book.quantity}/5</h2>
     </div>
   );
 }
 export default function App(){
   return(
     <> 
-    <Book/>
+    <Book book={b1}/>
     <h1>Hello React</h1>
-    <Book/>
-    <Book/>
-    <Book/>
+    <Book book={b2}/>
+    <Book book={b1}/>
+    <Book book={b2}/>
     </>
 );
 }
