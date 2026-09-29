@@ -9,11 +9,11 @@ const b1 ={
 function Book(){
   return (
     <div>
-      <img src ="https://m.media-amazon.com/images/I/518+W2zr3BL._SL1360_.jpg"  alt = "Design Pattern React JS"/>
-      <h1>Lets us React</h1>
-      <h2> Price: 23$</h2>
-      <h3>Quantity:2</h3>
-      <h2> Rating : 4.3/5</h2>
+      <img src ={b1.picUrl}  alt = {b1.bname}/>
+      <h1>{b1.name}</h1>
+      <h2> Price: {b1.price}$</h2>
+      <h3>Quantity:{b1.quantity}</h3>
+      <h2> Rating : {b1.quantity}/5</h2>
     </div>
   );
 }
