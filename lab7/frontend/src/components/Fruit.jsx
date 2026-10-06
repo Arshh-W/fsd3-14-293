@@ -8,17 +8,18 @@ const products=[
 
 const ListItem= products.map((item)=>{
     return(
-        <li key={item.id}>
-            {item.title} {item.isFruit ? "is a fruit" : "is not a fruit"}
+    <li className={item.isFruit ? "fruit-item is-fruit" : "fruit-item is-vegetable"} key={item.id}>
+      <span className="fruit-dot" aria-hidden="true" />
+      <span>{item.title}</span>
+      <span className="fruit-kind">{item.isFruit ? "Fruit" : "Vegetable"}</span>
         </li>
     );
 });
 
 const Fruit = () => {
   return (
-    <div>
-      <h1>Fruit</h1>
-      <ul>
+    <div className="fruit-list-wrap">
+      <ul className="fruit-list">
         {ListItem}
       </ul>
     </div>

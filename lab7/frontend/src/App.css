@@ -182,3 +182,273 @@
     border-right-color: var(--border);
   }
 }
+
+.storefront {
+  --ink: #202a24;
+  --muted-ink: #69736c;
+  --line: #d9ded7;
+  --green: #315b45;
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: 0 28px 64px;
+  box-sizing: border-box;
+  color: var(--ink);
+  text-align: left;
+}
+
+.store-header {
+  padding: 58px 0 44px;
+  border-bottom: 1px solid var(--line);
+}
+
+.store-kicker,
+.collection-kicker {
+  margin: 0;
+  color: var(--green);
+  font: 700 11px/1.3 var(--mono);
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.store-header h1 {
+  margin: 10px 0 8px;
+  color: var(--ink);
+  font: 700 42px/1.08 Georgia, 'Times New Roman', serif;
+  letter-spacing: 0;
+  text-transform: capitalize;
+}
+
+.store-intro {
+  color: var(--muted-ink);
+  font-size: 15px;
+}
+
+.collection {
+  margin-top: 28px;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.collection-books {
+  background: #f6f2e9;
+}
+
+.collection-pens {
+  background: #eaf1ed;
+}
+
+.collection-fruit {
+  background: #f2f4e8;
+}
+
+.collection-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.collection-heading h2 {
+  margin: 0;
+  color: var(--ink);
+  font: 600 25px/1.2 Georgia, 'Times New Roman', serif;
+  letter-spacing: 0;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 16px;
+}
+
+.book,
+.pen {
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 16px;
+  border: 1px solid rgba(32, 42, 36, 0.12);
+  border-radius: 6px;
+  background: #fffefa;
+  box-shadow: 0 4px 12px rgba(32, 42, 36, 0.045);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.book:hover,
+.pen:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(32, 42, 36, 0.1);
+}
+
+.book-cover,
+.pen-image {
+  display: grid;
+  height: 210px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #f2eee5;
+}
+
+.book-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.book-title {
+  min-height: 2.6em;
+  margin: 16px 0 8px;
+  color: var(--ink);
+  font: 600 17px/1.3 Georgia, 'Times New Roman', serif;
+}
+
+.book-price,
+.pen-price {
+  margin: 0;
+  color: var(--green);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.book-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 0 16px;
+  color: var(--muted-ink);
+  font-size: 12px;
+}
+
+.book-rating {
+  color: #a65e21;
+  font-weight: 700;
+}
+
+.buy-button {
+  width: 100%;
+  min-height: 40px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--green);
+  color: white;
+  font: 600 13px/1 var(--sans);
+  cursor: pointer;
+  transition: background 160ms ease;
+}
+
+.buy-button:hover {
+  background: #234632;
+}
+
+.buy-button:focus-visible {
+  outline: 3px solid #a5c5ad;
+  outline-offset: 2px;
+}
+
+.pen-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+
+.pen-image {
+  height: 190px;
+  background: #f6faf7;
+}
+
+.pen-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pen h3 {
+  margin: 16px 0 6px;
+  color: var(--ink);
+  font: 600 18px/1.3 Georgia, 'Times New Roman', serif;
+}
+
+.fruit-list-wrap {
+  padding: 16px;
+  border-radius: 6px;
+  background: #fffefa;
+}
+
+.fruit-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fruit-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.fruit-dot {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #71954e;
+}
+
+.is-vegetable .fruit-dot {
+  background: #c66b4b;
+}
+
+.fruit-kind {
+  margin-left: auto;
+  color: var(--muted-ink);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+  .storefront {
+    padding: 0 16px 36px;
+  }
+
+  .store-header {
+    padding: 40px 0 30px;
+  }
+
+  .store-header h1 {
+    font-size: 34px;
+  }
+
+  .collection {
+    margin-top: 18px;
+    padding: 16px;
+  }
+
+  .collection-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+    gap: 10px;
+  }
+
+  .book,
+  .pen {
+    padding: 11px;
+  }
+
+  .book-cover {
+    height: 170px;
+  }
+}

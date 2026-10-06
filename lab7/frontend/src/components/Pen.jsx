@@ -1,10 +1,12 @@
 export default function Pen({pen}) {
 
     return (
-        <>
-            <img src={pen.picUrl} alt="pen" />
+        <article className="pen">
+            <div className="pen-image">
+                <img src={pen.picUrl} alt={`${pen.company} pen`} />
+            </div>
             <h3>{pen.company}</h3>
-            <h4>Rs. {pen.price}</h4>
-        </>
+            <p className="pen-price">Rs. {pen.price}</p>
+        </article>
     )
 }

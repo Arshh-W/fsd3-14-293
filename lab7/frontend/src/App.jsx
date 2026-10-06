@@ -1,7 +1,9 @@
 import Book from "./components/Book";
 import Pen from "./components/Pen";
+import Fruit from "./components/Fruit";
 import {b1, b2} from "./data/books";
 import {p1, p2} from "./data/pens";
+import "./App.css";
 
 // const b1 = {
 //   picUrl: "https://m.media-amazon.com/images/I/81t9cbIICUL._AC_UL480_FMwebp_QL65_.jpg",
@@ -33,16 +35,44 @@ import {p1, p2} from "./data/pens";
 
 export default function App() {
   return (
-    <>
-      <h1>........ONLINE BOOK STORE........</h1>
-      <div className="container">
-        <Book book={b1}/>
-        <Book book={b2}/>
-        <Book book={b1}/>
-        <Book book={b2}/>
-        <Pen pen={p1}/>
-        <Pen pen={p2}/>
-      </div>
-    </>
+    <main className="storefront">
+      <header className="store-header">
+        <p className="store-kicker">THE CURATED SHELF</p>
+        <h1>Online Book Store</h1>
+        <p className="store-intro">Good reads, fine writing, and a little something fresh.</p>
+      </header>
+
+      <section className="collection collection-books" aria-labelledby="books-title">
+        <div className="collection-heading">
+          <p className="collection-kicker">01 / STORIES & IDEAS</p>
+          <h2 id="books-title">Books</h2>
+        </div>
+        <div className="product-grid">
+          <Book book={b1}/>
+          <Book book={b2}/>
+          <Book book={b1}/>
+          <Book book={b2}/>
+        </div>
+      </section>
+
+      <section className="collection collection-pens" aria-labelledby="pens-title">
+        <div className="collection-heading">
+          <p className="collection-kicker">02 / TOOLS FOR THOUGHT</p>
+          <h2 id="pens-title">Writing instruments</h2>
+        </div>
+        <div className="product-grid pen-grid">
+          <Pen pen={p1}/>
+          <Pen pen={p2}/>
+        </div>
+      </section>
+
+      <section className="collection collection-fruit" aria-labelledby="fruit-title">
+        <div className="collection-heading">
+          <p className="collection-kicker">03 / THE FRESH PICK</p>
+          <h2 id="fruit-title">Fruit & veg</h2>
+        </div>
+        <Fruit/>
+      </section>
+    </main>
   )
 }
