@@ -1,8 +1,6 @@
 import React from 'react'
 
-import BookList from './components/BookList'
-import Counter from './components/Counter'
-import Products from './components/Products'
+
 import Login from './components/login'
 
 import { useState } from 'react';
